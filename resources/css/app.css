@@ -1,0 +1,466 @@
+/* Сброс отступов и настройка box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    /* Отступ сверху, чтобы контент не скрывался под фиксированным хедером */
+    padding-top: 80px;
+}
+
+/* Стили для хедера */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    /* Градиентный фон */
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+
+    /* Тень для эффекта "парящего" элемента */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+    /* Внутренние отступы */
+    padding: 0 5%;
+
+    /* Высота хедера */
+    height: 80px;
+
+    /* Flex-контейнер для выравнивания элементов */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    /* Анимация появления */
+    animation: slideDown 0.5s ease-out;
+}
+
+/* Анимация появления хедера */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Стили для контейнера логотипа */
+.logo-container p {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.logo-container p:hover {
+    transform: scale(1.05);
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Стили для навигации */
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Эффект подчеркивания при наведении */
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #ffd700;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+nav ul li a:hover {
+    color: #ffd700;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+nav ul li a:hover::after {
+    width: 80%;
+}
+
+/* Активное состояние ссылки (для текущей страницы) */
+nav ul li a.active {
+    color: #ffd700;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+nav ul li a.active::after {
+    width: 80%;
+    background-color: #ffd700;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    header {
+        padding: 0 20px;
+        height: 70px;
+    }
+
+    body {
+        padding-top: 70px;
+    }
+
+    .logo-container p {
+        font-size: 1.5rem;
+    }
+
+    nav ul {
+        gap: 1rem;
+    }
+
+    nav ul li a {
+        font-size: 1rem;
+        padding: 8px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        flex-direction: column;
+        justify-content: center;
+        height: 100px;
+        padding: 10px 20px;
+    }
+
+    body {
+        padding-top: 100px;
+    }
+
+    .logo-container p {
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+    }
+
+    nav ul {
+        gap: 0.8rem;
+    }
+
+    nav ul li a {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
+}
+
+/* Эффект при скролле (опционально) */
+header.scrolled {
+    background: rgba(106, 17, 203, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    height: 70px;
+}
+
+/* Основные стили для страницы контактов */
+.contact_page_title {
+    text-align: center;
+    margin: 60px 0 40px;
+    color: #333;
+    font-size: 2.8rem;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 20px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.contact_page_title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 4px;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    border-radius: 2px;
+}
+
+/* Стили для формы */
+.contact_form {
+    max-width: 600px;
+    margin: 0 auto 80px;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+    animation: slideUp 0.8s ease-out 0.2s both;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Стили для всех элементов формы */
+.contact_form label {
+    display: block;
+    margin: 20px 0 8px;
+    color: #444;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.contact_form input,
+.contact_form textarea {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e1e5ee;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+    color: #333;
+    outline: none;
+}
+
+.contact_form input:focus,
+.contact_form textarea:focus {
+    border-color: #6a11cb;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+    transform: translateY(-2px);
+}
+
+.contact_form input::placeholder,
+.contact_form textarea::placeholder {
+    color: #999;
+    opacity: 0.7;
+}
+
+/* Специфические стили для textarea */
+.contact_form textarea {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Стили для кнопки */
+.contact_form button {
+    width: 100%;
+    padding: 18px;
+    margin-top: 30px;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+}
+
+.contact_form button::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition:
+        width 0.6s,
+        height 0.6s;
+}
+
+.contact_form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(106, 17, 203, 0.3);
+}
+
+.contact_form button:active {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+}
+
+.contact_form button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.contact_form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Дополнительные эффекты при фокусе */
+.contact_form label:has(+ input:focus),
+.contact_form label:has(+ textarea:focus) {
+    color: #6a11cb;
+}
+
+/* Валидация стилей (опционально) */
+.contact_form input:invalid:not(:focus):not(:placeholder-shown),
+.contact_form textarea:invalid:not(:focus):not(:placeholder-shown) {
+    border-color: #ff4757;
+    background-color: rgba(255, 71, 87, 0.05);
+}
+
+.contact_form input:valid:not(:focus):not(:placeholder-shown),
+.contact_form textarea:valid:not(:focus):not(:placeholder-shown) {
+    border-color: #2ed573;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .contact_page_title {
+        font-size: 2.2rem;
+        margin: 40px 0 30px;
+        padding-bottom: 15px;
+    }
+
+    .contact_form {
+        margin: 0 20px 60px;
+        padding: 30px 25px;
+    }
+
+    .contact_form label {
+        margin: 18px 0 6px;
+        font-size: 1rem;
+    }
+
+    .contact_form input,
+    .contact_form textarea {
+        padding: 14px 18px;
+        font-size: 0.95rem;
+    }
+
+    .contact_form textarea {
+        min-height: 150px;
+    }
+
+    .contact_form button {
+        padding: 16px;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact_page_title {
+        font-size: 1.8rem;
+        margin: 30px 0 20px;
+    }
+
+    .contact_form {
+        margin: 0 15px 40px;
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .contact_form label {
+        margin: 15px 0 5px;
+    }
+
+    .contact_form input,
+    .contact_form textarea {
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+
+    .contact_form textarea {
+        min-height: 120px;
+    }
+
+    .contact_form button {
+        padding: 14px;
+        font-size: 1rem;
+    }
+}
+
+/* Дополнительный эффект для успешной отправки (опционально) */
+.contact_form.sent {
+    animation: pulse 1s ease;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Добавление иконок к полям (опционально) */
+.contact_form {
+    position: relative;
+}
+
+.contact_form label:after {
+    content: " *";
+    color: #ff4757;
+    font-size: 1.2em;
+}
+
+/* Убираем звездочку у необязательных полей, если они есть */
+.contact_form label[for]:not([required])::after {
+    content: "";
+}
