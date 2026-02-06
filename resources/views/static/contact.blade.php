@@ -26,7 +26,7 @@
     <div class="block-error">
         <ul>
             @foreach ($errors->all() as $err)
-                <li>{{ $err }}</li>
+                <li class="li_error">{{ $err }}</li>
             @endforeach
         </ul>
     </div>

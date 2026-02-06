@@ -464,3 +464,7 @@ header.scrolled {
 .contact_form label[for]:not([required])::after {
     content: "";
 }
+
+li.li_error {
+    list-style-type: "❌";
+}

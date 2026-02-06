@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ContactRequest;
 use Illuminate\Http\Request;
+use App\Models\Message;
 
 class BasicController extends Controller
 {
@@ -21,13 +23,15 @@ class BasicController extends Controller
         return view("static.contact");
     }
 
-    public function submit(Request $request)
+    public function submit(ContactRequest $request)
     {
-        $request->validate([
-            'name' => 'required|min:2|max:50',
-            'email' => ['required', 'email'],
-            'subject' => 'required',
-            'message' => 'required',
-        ]);
+        $message = new Message();
+        $message->name = $request->input('name');
+        $message->email = $request->input('email');
+        $message->subject = $request->input('subject');
+        $message->text = $request->input('message');
+        $message->save();
+        
+        return redirect()->route('home');
     }
 }
