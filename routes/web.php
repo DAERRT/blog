@@ -14,3 +14,15 @@ Route::get('/contact', [BasicController::class, 'contact'])->name('contact');
 Route::post('/contact', [BasicController::class, 'submit'])->name('contact.post');
 
 Route::get('/posts', [PostsController::class, 'index'])->name('posts');
+
+Route::get('/posts/{id}', [PostsController::class, 'post'])->name('post');
+
+Route::post('/posts/{id}', [PostsController::class,'delete'])->name('post.delete');
+
+Route::get('/posts/create', [PostsController::class,'viewCreate'])->name('create');
+
+Route::post('/posts/create', [PostsController::class,'create'])->name('createPost');
+
+Route::get('posts/{id}/edit', [PostsController::class,'edit'])->name('post.edit');
+
+Route::post('posts/{id}/edit', [PostsController::class,'editPost'])->name('post.edit.post');

@@ -468,3 +468,574 @@ header.scrolled {
 li.li_error {
     list-style-type: "❌";
 }
+
+/* Общие стили для контейнера */
+.content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Стили для списка постов */
+.posts {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+    padding: 25px;
+    border-left: 5px solid #4a6cf7;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.posts::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(74, 108, 247, 0.03) 30%
+    );
+    z-index: 1;
+}
+
+.posts:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    border-left-color: #ff6b6b;
+}
+
+.posts ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.posts li {
+    margin-bottom: 12px;
+    padding: 0;
+    font-size: 1.1em;
+    line-height: 1.5;
+    color: #333;
+}
+
+.posts li:first-child {
+    margin-bottom: 15px;
+}
+
+.posts li:last-child {
+    color: #666;
+    font-size: 1em;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* Стили для ссылки заголовка */
+.posts a {
+    color: #2c3e50;
+    text-decoration: none;
+    font-size: 1.5em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.posts a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #4a6cf7, #ff6b6b);
+    transition: width 0.3s ease;
+}
+
+.posts a:hover {
+    color: #4a6cf7;
+    transform: translateX(5px);
+}
+
+.posts a:hover::after {
+    width: 100%;
+}
+
+/* Стили для кнопки создания поста */
+form {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+}
+
+.create-post {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.2em;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+}
+
+.create-post::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: left 0.7s ease;
+}
+
+.create-post:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, #5a6fd8 0%, #6b4199 100%);
+}
+
+.create-post:hover::before {
+    left: 100%;
+}
+
+.create-post:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.create-post::after {
+    content: "+";
+    margin-left: 8px;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+/* Анимация появления постов */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.posts {
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+}
+
+.posts:nth-child(1) {
+    animation-delay: 0.1s;
+}
+.posts:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.posts:nth-child(3) {
+    animation-delay: 0.3s;
+}
+.posts:nth-child(4) {
+    animation-delay: 0.4s;
+}
+.posts:nth-child(5) {
+    animation-delay: 0.5s;
+}
+.posts:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+/* Стили для пустого состояния */
+.no-posts {
+    text-align: center;
+    padding: 60px 20px;
+    color: #888;
+    font-size: 1.2em;
+}
+
+.no-posts::before {
+    content: "📝";
+    font-size: 3em;
+    display: block;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .content {
+        padding: 15px;
+    }
+
+    .posts {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .posts a {
+        font-size: 1.3em;
+    }
+
+    .posts li:last-child {
+        font-size: 0.95em;
+    }
+
+    .create-post {
+        padding: 14px 30px;
+        font-size: 1.1em;
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .posts {
+        padding: 15px;
+        border-left-width: 4px;
+    }
+
+    .posts a {
+        font-size: 1.2em;
+    }
+
+    .create-post {
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+}
+
+/* Дополнительные декоративные элементы */
+.posts::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%234a6cf7" opacity="0.1"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>');
+    background-size: contain;
+    z-index: 1;
+}
+/* Основной контейнер */
+.post-detail-container {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    min-height: calc(100vh - 200px);
+}
+
+/* Основной контент */
+.post-main-content {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.post-detail-card {
+    padding: 40px;
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+    border-radius: 20px;
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    position: relative;
+}
+
+.post-detail-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981);
+    border-radius: 20px 20px 0 0;
+}
+
+/* Заголовок поста */
+.post-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.post-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 15px;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #1e293b, #475569);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.post-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.post-date,
+.post-updated {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.post-date::before {
+    content: "📅";
+}
+
+.post-updated::before {
+    content: "🔄";
+}
+
+/* Тело поста */
+.post-body {
+    margin-bottom: 40px;
+}
+
+.post-anons,
+.post-fulltext {
+    margin-bottom: 30px;
+}
+
+.post-anons h2,
+.post-fulltext h2 {
+    font-size: 1.5rem;
+    color: #334155;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f1f5f9;
+    font-weight: 600;
+}
+
+.post-anons p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #475569;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #3b82f6;
+}
+
+.post-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #374151;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+}
+
+.post-content p {
+    margin-bottom: 1.2em;
+}
+
+/* Действия с постом */
+.post-actions {
+    display: flex;
+    gap: 20px;
+    padding-top: 30px;
+    border-top: 2px solid #f1f5f9;
+}
+
+.delete-form,
+.btn-back {
+    flex: 1;
+}
+
+.btn-delete,
+.btn-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    width: 100%;
+    border: none;
+}
+
+.btn-delete {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
+}
+
+.btn-delete:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+}
+
+.btn-delete:active {
+    transform: translateY(0);
+}
+
+.btn-back {
+    background: linear-gradient(135deg, #6b7280, #4b5563);
+    color: white;
+    box-shadow: 0 4px 15px rgba(107, 114, 128, 0.2);
+}
+
+.btn-back:hover {
+    background: linear-gradient(135deg, #4b5563, #374151);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(107, 114, 128, 0.3);
+}
+
+.delete-icon,
+.back-icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.delete-icon {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Сайдбар */
+.post-sidebar {
+    position: sticky;
+    top: 30px;
+    height: fit-content;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .post-detail-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .post-sidebar {
+        position: static;
+    }
+
+    .post-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .post-detail-card {
+        padding: 25px;
+    }
+
+    .post-title {
+        font-size: 1.75rem;
+    }
+
+    .post-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .post-actions {
+        flex-direction: column;
+    }
+
+    .btn-delete,
+    .btn-back {
+        padding: 14px 20px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .post-detail-container {
+        padding: 15px;
+    }
+
+    .post-detail-card {
+        padding: 20px;
+    }
+
+    .post-title {
+        font-size: 1.5rem;
+    }
+
+    .post-content,
+    .post-anons p {
+        padding: 15px;
+    }
+}
+
+/* Анимация появления */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.post-detail-card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Декор */
+.post-detail-card::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%233b82f6" opacity="0.1"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z"/></svg>');
+    background-size: contain;
+    z-index: 1;
+}
